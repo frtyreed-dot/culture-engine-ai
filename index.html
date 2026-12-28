@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>محرك الثقافة والذكاء الاصطناعي</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #101827;
+      color: white;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+    header {
+      padding: 25px 10px;
+    }
+    h1 { color: #55d6a5; }
+    .card {
+      background: #1e293b;
+      padding: 22px;
+      border-radius: 15px;
+      margin: 20px auto;
+      max-width: 500px;
+    }
+    textarea {
+      width: 95%;
+      height: 110px;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    button {
+      background: #16a36a;
+      color: white;
+      border: 0;
+      padding: 13px 25px;
+      border-radius: 8px;
+      font-size: 17px;
+      margin: 10px;
+    }
+    footer { color: #9ca3af; margin-top: 40px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>محرك الثقافة والذكاء الاصطناعي</h1>
+  <p>من الفكرة إلى الفيديو الثقافي</p>
+</header>
+
+<div class="card">
+  <h2>إنشاء فيديو جديد</h2>
+  <p>اكتب الموضوع الذي تريد تحويله إلى فيديو:</p>
+  <textarea id="topic" placeholder="مثلاً: أسرار الحضارة المصرية..."></textarea>
+  <br>
+  <button onclick="createVideo()">إنشاء فكرة الفيديو</button>
+  <p id="result"></p>
+</div>
+
+<footer>
+  مشروعنا الثقافي الذكي © 2026
+</footer>
+
+<script>
+function createVideo() {
+  const topic = document.getElementById("topic").value;
+  const result = document.getElementById("result");
+
+  if (!topic.trim()) {
+    result.textContent = "يرجى كتابة موضوع أولاً.";
+    return;
+  }
+
+  result.textContent = "تم استلام موضوعك: " + topic +
+    " — سنربط هذه الوظيفة بالذكاء الاصطناعي في المرحلة القادمة.";
+}
+</script>
+
+</body>
+</html>

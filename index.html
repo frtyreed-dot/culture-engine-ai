@@ -2,82 +2,160 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>محرك الثقافة والذكاء الاصطناعي</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #101827;
-      color: white;
-      margin: 0;
-      padding: 20px;
-      text-align: center;
-    }
-    header {
-      padding: 25px 10px;
-    }
-    h1 { color: #55d6a5; }
-    .card {
-      background: #1e293b;
-      padding: 22px;
-      border-radius: 15px;
-      margin: 20px auto;
-      max-width: 500px;
-    }
-    textarea {
-      width: 95%;
-      height: 110px;
-      padding: 10px;
-      border-radius: 8px;
-      font-size: 16px;
-    }
-    button {
-      background: #16a36a;
-      color: white;
-      border: 0;
-      padding: 13px 25px;
-      border-radius: 8px;
-      font-size: 17px;
-      margin: 10px;
-    }
-    footer { color: #9ca3af; margin-top: 40px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Culture Engine AI</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 25px 15px;
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: white;
+}
+.container {
+  max-width: 650px;
+  margin: auto;
+}
+header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+header h1 { color: #60a5fa; }
+header p { color: #aab7ca; }
+.card {
+  background: #1e293b;
+  padding: 22px;
+  border-radius: 14px;
+  border: 1px solid #334155;
+}
+label {
+  display: block;
+  margin: 17px 0 8px;
+}
+input, select {
+  width: 100%;
+  padding: 13px;
+  border-radius: 8px;
+  border: 1px solid #475569;
+  background: #0f172a;
+  color: white;
+  font-size: 16px;
+}
+button {
+  width: 100%;
+  margin-top: 22px;
+  padding: 15px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:hover { background: #1d4ed8; }
+#result {
+  display: none;
+  margin-top: 22px;
+  padding: 18px;
+  background: #0f172a;
+  border-radius: 10px;
+  line-height: 1.8;
+}
+.note {
+  color: #94a3b8;
+  text-align: center;
+  font-size: 12px;
+  margin-top: 25px;
+}
+</style>
 </head>
+
 <body>
+<div class="container">
 
 <header>
-  <h1>محرك الثقافة والذكاء الاصطناعي</h1>
-  <p>من الفكرة إلى  الفيديو الثقافي</p>
+<h1>Culture Engine AI</h1>
+<p>منصة صناعة المحتوى الثقافي</p>
 </header>
 
 <div class="card">
-  <h2>إنشاء فيديو جديد</h2>
-  <p>اكتب الموضوع الذي تريد تحويله إلى فيديو:</p>
-  <textarea id="topic" placeholder="مثلاً: أسرار الحضارة المصرية..."></textarea>
-  <br>
-  <button onclick="createVideo()">إنشاء فكرة الفيديو</button>
-  <p id="result"></p>
+<h2>إنشاء فيديو جديد</h2>
+
+<label for="topic">موضوع الفيديو</label>
+<input id="topic" type="text"
+placeholder="مثلاً: أسرار الحضارة المصرية">
+
+<label for="language">لغة الفيديو</label>
+<select id="language">
+<option value="العربية">العربية</option>
+<option value="الإنجليزية">الإنجليزية</option>
+<option value="الفرنسية">الفرنسية</option>
+</select>
+
+<label for="duration">مدة الفيديو</label>
+<select id="duration">
+<option>3 دقائق</option>
+<option>5 دقائق</option>
+<option>10 دقائق</option>
+<option>15 دقيقة</option>
+<option>20 دقيقة</option>
+</select>
+
+<label for="style">أسلوب التقديم</label>
+<select id="style">
+<option>وثائقي</option>
+<option>تشويقي وغامض</option>
+<option>تعليمي</option>
+<option>قصصي</option>
+</select>
+
+<button onclick="generate()">إنشاء المحتوى</button>
+
+<div id="result"></div>
 </div>
 
-<footer>
-  مشروعنا الثقافي الذكي © 2026
-</footer>
+<p class="note">
+Culture Engine AI © 2026
+</p>
+
+</div>
 
 <script>
-function createVideo() {
-  const topic = document.getElementById("topic").value;
+function generate() {
+  const topic = document.getElementById("topic").value.trim();
+  const language = document.getElementById("language").value;
+  const duration = document.getElementById("duration").value;
+  const style = document.getElementById("style").value;
   const result = document.getElementById("result");
 
-  if (!topic.trim()) {
-    result.textContent = "يرجى كتابة موضوع أولاً.";
+  if (!topic) {
+    alert("يرجى إدخال موضوع الفيديو أولاً");
     return;
   }
 
-  result.textContent = "تم استلام موضوعك: " + topic +
-    " — سنربط هذه الوظيفة بالذكاء الاصطناعي في المرحلة القادمة.";
+  result.style.display = "block";
+  result.innerHTML = `
+    <h3>تم استلام إعدادات الفيديو</h3>
+    <p><b>الموضوع:</b> ${escapeHTML(topic)}</p>
+    <p><b>اللغة:</b> ${language}</p>
+    <p><b>المدة:</b> ${duration}</p>
+    <p><b>الأسلوب:</b> ${style}</p>
+    <p>تم تجهيز إعدادات طلبك. الخطوة القادمة هي ربط محرك الذكاء الاصطناعي لتوليد السيناريو الحقيقي.</p>
+  `;
+}
+
+function escapeHTML(value) {
+  return value.replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
 }
 </script>
-
 </body>
 </html>

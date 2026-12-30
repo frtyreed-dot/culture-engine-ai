@@ -124,7 +124,8 @@ Culture Engine AI © 2026
 </div>
 
 <script>
-function generate() {
+
+async function generate() {
   const topic = document.getElementById("topic").value.trim();
   const language = document.getElementById("language").value;
   const duration = document.getElementById("duration").value;
@@ -137,16 +138,47 @@ function generate() {
   }
 
   result.style.display = "block";
-  result.innerHTML = `
-    <h3>تم استلام إعدادات الفيديو</h3>
-    <p><b>الموضوع:</b> ${escapeHTML(topic)}</p>
-    <p><b>اللغة:</b> ${language}</p>
-    <p><b>المدة:</b> ${duration}</p>
-    <p><b>الأسلوب:</b> ${style}</p>
-    <p>تم تجهيز إعدادات طلبك. الخطوة القادمة هي ربط محرك الذكاء الاصطناعي لتوليد السيناريو الحقيقي.</p>
-  `;
+  result.textContent = "جارٍ الاتصال بخادم الذكاء الاصطناعي...";
+
+  try {
+    const response = await fetch(
+      "https://culture-engine-ai-api.frtyreed.workers.dev/generate",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          topic: topic,
+          language: language,
+          duration: duration,
+          style: style
+        })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "حدث خطأ في الخادم");
+    }
+
+    result.innerHTML = `
+      <h3>تم الاتصال بالخادم بنجاح</h3>
+      <p><b>الموضوع:</b> ${escapeHTML(data.topic)}</p>
+      <p><b>اللغة:</b> ${escapeHTML(data.language)}</p>
+      <p><b>المدة:</b> ${escapeHTML(data.duration)}</p>
+      <p><b>الأسلوب:</b> ${escapeHTML(data.style)}</p>
+      <p>تم استقبال طلبك بنجاح من محرك Culture Engine AI.</p>
+    `;
+
+  } catch (error) {
+    result.textContent = "تعذر الاتصال بالخادم: " + error.message;
+  }
 }
 
+
+  
 function escapeHTML(value) {
   return value.replace(/[&<>"']/g, char => ({
     "&": "&amp;",
